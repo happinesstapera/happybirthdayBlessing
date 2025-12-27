@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Blessing 💖🎂</title>
+
+<style>
+:root { --glass: rgba(255,255,255,0.25); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle at top, #ffafbd, #ffc3a0, #f359a3);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Glow */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ffb6c1; }
+    to { text-shadow: 0 0 40px #fff, 0 0 70px #ff69b4; }
+}
+
+header { padding: 60px 20px 40px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); animation: glow 2s infinite alternate; }
+h2 { font-size: clamp(1.2rem, 4vw, 1.8rem); }
+
+/* Cards */
+/* Card layout */
+.card {
+    background: var(--glass);
+    margin: 30px auto;
+    padding: 30px 20px;
+    width: 90%;
+    max-width: 700px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+.burst {
+    position: fixed;
+    pointer-events: none;
+    animation: burst 1s ease-out forwards;
+    font-size: 1.5em;
+}
+
+@keyframes burst {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: translate(var(--x), var(--y)) scale(2); }
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 2em;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+    z-index: 0;
+}
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* 🌸 STYLISH SLIDESHOW */
+.slideshow {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.slide img {
+    width: 100%;
+    border-radius: 20px;
+}
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+}
+
+/* 🎶 MUSIC PLAYER */
+.song {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.2);
+    padding: 15px 20px;
+    border-radius: 20px;
+    margin: 12px 0;
+}
+.song button {
+    border: none;
+    background: #ff69b4;
+    color: white;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 1em;
+}
+
+/* Love letter */
+#love-letter {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    min-height: 200px;
+}
+
+/* Ending */
+#ending {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #ff9a9e, #fad0c4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 999;
+}
+#ending h1 {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    animation: pop 1.5s ease forwards, glow 2s infinite alternate;
+}
+@keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Button */
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* 🎆 FIREWORK OVERLAY */
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+/* 🎉 HAPPY BIRTHDAY TEXT OVERLAY */
+#birthdayText {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2001;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: bold;
+    font-family: Georgia, serif;
+    color: white;
+    text-shadow:
+        0 0 15px #ff69b4,
+        0 0 30px #ff1493,
+        0 0 60px #fff;
+    animation: glow 2s infinite alternate, pop 1.2s ease forwards;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="heart" style="left:10%;animation-duration:8s;">💖</div>
+<div class="heart" style="left:30%;animation-duration:10s;">💗</div>
+<div class="heart" style="left:50%;animation-duration:7s;">💘</div>
+<div class="heart" style="left:70%;animation-duration:9s;">❤️</div>
+<div class="heart" style="left:90%;animation-duration:11s;">💕</div>
+
+<header>
+    <h1>🎉 Happy Birthday My Blessing🎉</h1>
+    <h2>❤️ Made with all my Love ❤️</h2>
+</header>
+
+<!-- 📸 SLIDESHOW -->
+<div class="card">
+    <h3>📸 Enjoy your day 📸</h3>
+    <div class="slideshow" style="height: 600px;">
+        <div class="slide active"><img src="1.jpg"></div>
+        <div class="slide"><img src="2.jpg"></div>
+        <div class="slide"><img src="3.jpg"></div>
+        <div class="slide"><img src="4.jpg"></div>
+        <div class="slide"><img src="5.jpg"></div>
+        <div class="slide"><img src="6.jpg"></div>
+        <div class="slide"><img src="7.jpg"></div>
+        <div class="slide"><img src="8.jpg"></div>
+        <div class="slide"><img src="9.jpg"></div>
+        <div class="slide"><img src="10.jpg"></div>
+        <div class="slide"><img src="10a.jpg"></div>
+        <div class="slide"><img src="11.jpg"></div>
+        <div class="slide"><img src="11a.jpg"></div>
+        <div class="slide"><img src="11b.jpg"></div>
+        <div class="slide"><img src="12.jpg"></div>
+        <div class="slide"><img src="13.jpg"></div>
+        <div class="slide"><img src="14.jpg"></div>
+    </div>
+</div>
+
+<!-- 🎶 LOVE SONGS -->
+<div class="card">
+    <h3>🎶What you mean to me🎶</h3>
+
+    <div class="song">
+        <span>💖 Happy Birthday</span>
+        <button onclick="playSong('Kygo_-_Happy_Birthday__ft._John_Legend___Lyrics_(256k).mp3')">Play</button>
+    </div>
+
+    <div class="song">
+        <span>💞 I'm yours</span>
+        <button onclick="playSong('I’M_Yours__-_Ed_Sheeran_Type_Beat____Most_Emotional_Love_Song_Ever___Heartfelt_Romantic_Music_2025(256k).mp3')">Play</button>
+    </div>
+
+    <div class="song">
+        <span>❤️ Only You</span>
+        <button onclick="playSong('Only_You_-_Raya__Official_Lyrics_Video_(256k).mp3')">Play</button>
+    </div>
+
+    <div class="song">
+        <span>❤️ At Your worst</span>
+        <button onclick="playSong('Calum_Scott_-_At_Your_Worst__Official_Video_(256k).mp3')">Play</button>
+    </div>
+
+    <audio id="player" volume="5"  controls style="width:100%; margin-top:15px;"></audio>
+</div>
+
+<!-- 💌 LETTER -->
+<div class="card">
+    <h3>💌 A Letter for You 💌</h3>
+    <div id="love-letter"></div>
+</div>
+
+<!-- 💝 ENDING -->
+<div class="card">
+    <button onclick="finalSurprise()" style="padding:18px 30px;border-radius:40px;font-size:1.2em;">
+        💝 Final Surprise 💝
+    </button>
+</div>
+
+<footer class="card">
+    Forever yours ❤️
+</footer>
+
+<div id="ending">
+    <h1>I LOVE YOU 💖</h1>
+    <h2>You are my forever ✨</h2>
+</div>
+
+<script>
+/* Slideshow */
+const slides = document.querySelectorAll(".slide");
+let s = 0;
+setInterval(() => {
+    slides[s].classList.remove("active");
+    s = (s + 1) % slides.length;
+    slides[s].classList.add("active");
+}, 4000);
+
+/* Music player */
+const player = document.getElementById("player");
+function playSong(src) {
+    player.src = src;
+    player.play();
+}
+
+/* Typing letter */
+const text = `My love ❤️,
+
+I'm not the man who always gets it right💕 ,
+or knows the right thing to say✨,
+And there are things in life I'm not always clear about,
+but deep in my heart💕 ,
+I truly know ,I'll always choose you, 
+today,
+tomorrow,
+next week 
+and for the rest of my life.💞
+Your smile is my favorite sight 😍  
+Your love is my greatest gift 🎁  
+
+You are my happiness💞, my peace, my everything 💕  
+
+Happy Birthday 🎂
+On your birthday 🎂 and every day after,  
+I promise to choose you, love you, and cherish you ❤️  
+
+Forever yours,
+Always  ❤️`;
+
+let i = 0;
+(function type() {
+    if (i < text.length) {
+        document.getElementById("love-letter").innerHTML += text[i++];
+        setTimeout(type, 80);
+    }
+})();
+
+
+
+
+
+
+/* Click magic */
+document.addEventListener("click", e => {
+    const hearts = ["💖","💗","💘","💞","❤️","💕"];
+
+    for (let i = 0; i < 10; i++) {
+        const h = document.createElement("div");
+        h.className = "burst";
+        h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+        h.style.left = e.clientX + "px";
+        h.style.top = e.clientY + "px";
+        h.style.setProperty("--x", Math.random()*200 - 100 + "px");
+        h.style.setProperty("--y", Math.random()*200 - 100 + "px");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+    }
+
+    for (let i = 0; i < 25; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = e.clientX + Math.random()*100 - 50 + "px";
+        c.style.top = e.clientY + "px";
+        c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1500);
+    }
+});
+function finalSurprise() {
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    const sound = document.getElementById("fireSound");
+    const textOverlay = document.getElementById("birthdayText");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    canvas.style.display = "block";
+
+    textOverlay.style.display = "flex";
+
+    sound.currentTime = 0;
+    sound.play();
+
+    const fireworks = [];
+
+    function Firework(x, y) {
+        this.particles = [];
+        for (let i = 0; i < 50; i++) {
+            this.particles.push({
+                x,
+                y,
+                angle: Math.random() * Math.PI * 2,
+                speed: Math.random() * 6 + 2,
+                life: 100,
+                color: `hsl(${Math.random() * 360},100%,60%)`
+            });
+        }
+    }
+
+    function launchFireworks() {
+        for (let i = 0; i < 6; i++) {
+            fireworks.push(
+                new Firework(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height * 0.6
+                )
+            );
+        }
+    }
+
+    launchFireworks();
+    const interval = setInterval(launchFireworks, 700);
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        fireworks.forEach((fw, i) => {
+            fw.particles.forEach(p => {
+                p.x += Math.cos(p.angle) * p.speed;
+                p.y += Math.sin(p.angle) * p.speed;
+                p.life--;
+
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            fw.particles = fw.particles.filter(p => p.life > 0);
+            if (!fw.particles.length) fireworks.splice(i, 1);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // Stop after 8 seconds
+    setTimeout(() => {
+        clearInterval(interval);
+        canvas.style.display = "none";
+        textOverlay.style.display = "none";
+    }, 8000);
+}
+
+
+
+</script>
+
+<!-- 🎆 FIREWORKS -->
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- 🎉 HAPPY BIRTHDAY TEXT -->
+<div id="birthdayText">🎉 HAPPY BIRTHDAY BLESSING 🎉</div>
+
+<audio id="fireSound">
+    <source src="Free_Happy_Birthday_Sound_Effect_With_Fireworks(256k).mp3" type="audio/mpeg">
+</audio>
+
+
+</body>
+</html>
+
